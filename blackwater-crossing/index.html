@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0d1a23">
+<meta name="description" content="A short interactive thunderstorm in an open canoe. Read the waves, brace, and surface.">
+<title>Blackwater Crossing</title><link rel="stylesheet" href="./style.css">
+</head>
+<body data-stage="ready">
+<main id="scene" aria-label="Blackwater Crossing, an interactive storm">
+<canvas id="sea" tabindex="0" aria-label="Canoe in a thunderstorm"></canvas>
+<div class="shade" aria-hidden="true"></div><div id="wash" aria-hidden="true"></div>
+<header class="bar"><div class="mark"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M6 25c4-6 8-6 12-2s8 4 12-2M6 17c4-6 8-6 12-2s8 4 12-2"/></svg><span>BLACKWATER</span></div>
+<nav aria-label="Storm settings"><button id="muter" class="quiet" type="button" aria-pressed="false">Sound on</button><button id="flash" class="quiet" type="button" aria-pressed="false">Soft flashes off</button></nav></header>
+<section id="start" class="intro" aria-labelledby="title">
+<div class="intro-text"><p class="eyebrow">OPEN WATER <span>01 / 01</span></p>
+<h1 id="title">Blackwater<br>Crossing</h1><p class="lede">The rain has erased the shore.</p>
+<p class="desc">Take a canoe into a passing squall. Steer into the swell, brace when it rises, and find the surface if you go over.</p>
+<button id="enter" class="primary" type="button">Enter the storm</button>
+<p class="subline">A short interactive scene · Sound starts on entry</p></div>
+</section>
+<div id="live" class="hud" hidden>
+<div id="state" aria-live="polite"><span class="status-dot"></span><span id="phase-text">Open water</span></div>
+<div class="prompt" id="instruction" role="status" aria-live="polite"></div>
+<div id="keys" class="input">
+<button id="left" class="steer" type="button" aria-label="Paddle left">‹</button>
+<button id="brace" type="button">Brace</button>
+<button id="right" class="steer" type="button" aria-label="Paddle right">›</button>
+</div>
+<p id="keyboard" class="keyboard">A / D or ← / → to paddle · Hold Space to brace</p>
+</div>
+<section id="end" class="end" aria-labelledby="end-title" hidden>
+<div><p class="eyebrow">OPEN WATER · AFTERMATH</p><h2 id="end-title">Above water</h2><p id="end-text">The canoe is still afloat.</p><button id="replay" type="button" class="primary">Row again</button></div>
+</section>
+<section id="error" class="error" hidden aria-live="assertive"><h2>Blackwater Crossing</h2><p>The storm needs WebGL 2 to render. Open this page in a browser with graphics acceleration enabled.</p></section>
+</main>
+<script type="module">import { bootStorm } from "./storm.js"; try { bootStorm(document); } catch(e) { document.querySelector("#start").hidden=true; document.querySelector("#error").hidden=false; console.error(e); }</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no"/><meta name="theme-color" content="#291710"/><title>Marigold Rush · The street relay</title><link rel="icon" href="data:,"><style>
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;touch-action:none}
+body{padding:0;margin:0;height:100dvh;overflow:hidden;background:#27110e;color:#ffedbc;font:600 16px system-ui,sans-serif}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%}button{font:inherit;color:inherit;cursor:pointer;border:0}button:focus-visible{outline:3px solid #ffda47;outline-offset:3px}
+#tools{position:absolute;display:flex;right:max(13px,env(safe-area-inset-right));top:max(13px,env(safe-area-inset-top));gap:7px}
+#tools button{display:grid;place-items:center;background:#1e1414d9;width:43px;height:43px;border:1px solid #ffedd95c;border-radius:50%;backdrop-filter:blur(8px);padding:10px}
+#tools button svg{width:22px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-width:1.8}
+#tools #sound:after{content:'';position:absolute;height:2px;width:27px;background:#ffdc8f;transform:rotate(-42deg);display:none}
+#tools #sound[aria-pressed=false]:after{display:block}
+#tools [hidden]{display:none!important}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#2f1810;text-align:center}
+#load[hidden]{display:none}
+#load strong{font-size:clamp(29px,6vw,63px);letter-spacing:-.055em;font-family:Georgia,serif;font-style:italic;color:#ffb530}
+#load small{display:block;font-size:14px;letter-spacing:.12em;margin:1em}
+#ann{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+</style></head>
+<body>
+<canvas tabindex="0" aria-label="Marigold Rush. Follow the gold flowers. Drag or use A and D to steer. Space to interact, Escape to pause."></canvas>
+<div id="tools"><button id="sound" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9H7L12 5V19L7 15H4Z M15 9Q18 12 15 15 M18 6Q24 12 18 18"/></svg></button><button hidden id="pause" aria-label="Pause or resume"><svg viewBox="0 0 24 24"><path stroke-width="3.6" d="M8 5V19 M16 5V19"/></svg></button></div>
+<div id="ann" aria-live="polite"></div>
+<div id="load"><div><strong>Marigold Rush</strong><small>OPENING THE BAZAAR</small></div></div>
+<script src="sound.js"></script><script src="ink.js"></script><script src="scene.js"></script><script src="main.js"></script>
+</body></html>

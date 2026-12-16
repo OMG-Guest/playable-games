@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-game="tide">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101d24">
+<meta name="description" content="Cruise a rain-bright coastal district in the Low Sun coupé or enter the timed Salvage Shift.">
+<title>Glass Tide</title>
+<link rel="stylesheet" href="./glass-tide.css">
+<link rel="modulepreload" href="./pilotage.js?v=b10d462bed0346">
+</head>
+<body>
+<main id="game-shell" data-phase="brief" data-drive="0" aria-label="Glass Tide, coastal driving and salvage">
+  <canvas id="c" tabindex="-1" aria-label="Glass Tide’s coastal district"></canvas>
+  <div id="tool-fx" aria-hidden="true"></div>
+  <div class="veil" aria-hidden="true"></div>
+  <div id="site-nodes" aria-hidden="true"></div>
+  <div id="car-mark" aria-hidden="true" hidden><i>C</i><span>Coupé</span></div>
+  <div id="operator-hud" hidden>
+    <header class="topbar">
+      <section class="meters" id="meter-group" aria-label="Current shift">
+        <div id="timer-card" class="meter"><span>Shift</span><b id="time">1:40</b></div>
+        <div class="meter"><span>Salvage</span><b id="score-now">0</b></div>
+      </section>
+      <div id="roam-chip" hidden>FREE ROAM</div>
+      <section class="contract" aria-label="Current contract">
+        <div><span id="contract">01 / 03</span><b id="site-name">Coral Arcade</b></div>
+        <p id="phase-label">Peel the marked teal facade panels.</p>
+      </section>
+      <nav class="actions" aria-label="Game options">
+        <button id="mute" class="quiet" aria-pressed="true">Sound on</button>
+        <button id="pause" class="quiet">Pause</button>
+      </nav>
+    </header>
+    <div id="speed-card" hidden><b id="kmh">0</b><span>km/h</span><strong id="gear" hidden>D</strong></div>
+    <div id="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div id="feedback"><output id="note" role="status"></output><span id="prompt" hidden></span></div>
+    <nav id="toolstrip" aria-label="Salvage tools">
+      <button data-tool="0" aria-pressed="true"><kbd>1</kbd><span>Peel<small>Facade</small></span></button>
+      <button data-tool="1" aria-pressed="false"><kbd>2</kbd><span>Unpin<small>Locks</small></span></button>
+      <button data-tool="2" aria-pressed="false"><kbd>3</kbd><span>Release<small>Frame</small></span></button>
+    </nav>
+    <div id="foot-tip">
+      <span class="desktop">WASD move · Drag or arrows aim · Click / Space use · E drive · R restart</span>
+      <button id="survey" class="quiet">Survey <kbd>F</kbd></button>
+      <button id="look-lock" class="quiet desktop">Lock mouse</button>
+    </div>
+    <div id="roam-foot" hidden>
+      <span class="desktop">WASD walk · Drag or arrows look · E find or enter the coupé</span>
+      <span class="touch">Drag to look · Get close to drive</span>
+    </div>
+    <aside id="roam-map" aria-label="Free roam street map" hidden>
+      <button id="map-toggle" class="quiet" aria-expanded="false" aria-controls="map-content">Map <kbd>N</kbd></button>
+      <div id="map-content"></div>
+    </aside>
+    <div id="drive-tip" hidden>
+      <span class="desktop" id="drive-desktop">W accelerate · A/D steer · S / Space brake · E exit when stopped</span>
+      <span class="touch" id="drive-touch">Stick up to accelerate · Down to brake</span>
+    </div>
+    <div id="touch-pad" class="touch">
+      <div id="stick" aria-label="Touch movement stick"><div></div><small>MOVE</small></div>
+      <div class="touch-actions"><button id="car-button" hidden>Drive</button><button id="brake-pad" hidden>Brake</button><button id="use">Use tool</button></div>
+    </div>
+  </div>
+  <section id="front-panel" aria-label="Glass Tide menus">
+    <div class="front-wrap">
+      <div id="brief">
+        <span class="eyebrow" id="brief-mode">Tideglass District · Closed work zone</span>
+        <h1>GLASS<br>TIDE<span>.</span></h1>
+        <p class="lead" id="brief-lead">Three buildings. One salvage shift.</p>
+        <p class="detail" id="brief-desc">Peel the cladding, unpin the locks and release each frame. Walk the waterfront or take the Low Sun coupé between sites.</p>
+        <div class="menu-buttons start-buttons"><button class="major" id="start" disabled>Loading district</button><a class="quiet mode-link" id="mode-intro" href="?play=roam">Free roam</a></div>
+        <p class="desktop tip" id="brief-desktop">WASD to walk · Drag to look · Space to use a tool · E to enter the car</p>
+        <p class="touch tip" id="brief-touch">Use the stick to move, drag the scene to aim, and tap Use tool.</p>
+      </div>
+      <div id="paused" hidden>
+        <span class="eyebrow">Paused</span><h2 id="paused-heading">Take a breath.</h2>
+        <p class="lead" id="pause-sub">The salvage clock is stopped.</p>
+        <div id="roam-help" hidden>
+          <p class="desktop"><b>On foot:</b> WASD to walk, mouse drag or arrows to look. E finds or enters the coupé.</p>
+          <p class="desktop"><b>Driving:</b> W accelerate, A/D steer, S brake or hold for reverse, Space handbrake. Stop before E to exit.</p>
+          <p class="touch"><b>Touch:</b> Move and steer with the stick. Pull down to brake, then hold for reverse. Drag the street to look on foot.</p>
+          <p><b>Map:</b> Tap the map or press N to expand. R restarts the current mode.</p>
+          <button class="quiet" id="roam-mute" aria-pressed="true">Sound on</button>
+        </div>
+        <div class="menu-buttons"><button class="major" id="resume">Resume shift</button><button class="quiet" id="pause-restart">Restart</button><a class="quiet mode-link" id="mode-paused" href="?play=roam">Free roam</a></div>
+      </div>
+      <div id="results" hidden>
+        <span class="eyebrow">Shift report</span><h2 id="results-title">District cleared</h2>
+        <p id="results-sub" class="lead"></p>
+        <div class="results-meters"><div><b id="final-score">0</b><span>Salvage points</span></div><div><b id="best-score">0</b><span>Best shift</span></div></div>
+        <div class="menu-buttons"><button class="major" id="again">New shift</button><a class="quiet mode-link" href="?play=roam">Free roam</a></div>
+      </div>
+      <p class="credit">Built on the Low Sun engine</p>
+    </div>
+  </section>
+  <div id="err" role="alert"></div><div id="hint" hidden></div>
+</main>
+<script type="module">
+  const entry = './pilotage.js?v=b10d462bed0346';
+  try {
+    const engine = await import(entry);
+    await engine.start();
+  } catch (error) {
+    const problem = document.getElementById('err');
+    problem.textContent = /webgl2|WebGL 2/.test(String(error)) ? 'Glass Tide needs WebGL 2. Open it in a browser with graphics acceleration.' : 'Could not load the district. Reload the page to try again.';
+    problem.style.display='block';
+    console.error(error);
+  }
+</script>
+</body>
+</html>
